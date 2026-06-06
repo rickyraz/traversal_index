@@ -39,4 +39,15 @@ pub fn main(init: std.process.Init) !void {
     try trie.insert(allocator, "database", 2);
     try trie.insert(allocator, "date", 3);
     try out.interface.print("Trie: traversal byte prefix \"data\", jumlah hasil = {}\n", .{trie.countPrefix("data")});
+
+    // Demo 5: Redis ZSET memakai dua struktur untuk dua pola query berbeda.
+    var leaderboard: indexes.redis_zset.RedisZSet = .{};
+    defer leaderboard.deinit(allocator);
+    try leaderboard.add(allocator, "andi", 100);
+    try leaderboard.add(allocator, "budi", 200);
+    try leaderboard.add(allocator, "citra", 150);
+    try out.interface.print("Redis ZSET: score andi = {?}, ranking terurut = {any}\n", .{
+        leaderboard.score("andi"),
+        leaderboard.rangeByRank(0, 3),
+    });
 }

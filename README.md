@@ -9,6 +9,7 @@ implementasi bersifat in-memory dan edukatif, bukan storage engine production.
 | `src/lsm_index.zig` | LSM sederhana | memtable, lalu SSTable terbaru ke terlama |
 | `src/skip_list.zig` | skip list | bergerak horizontal, lalu turun level |
 | `src/trie.zig` | trie | mengikuti satu edge per byte key |
+| `src/redis_zset.zig` | Redis ZSET sederhana | hash lookup + traversal berdasarkan score |
 
 ## Perbandingan Workload
 
@@ -18,6 +19,7 @@ implementasi bersifat in-memory dan edukatif, bukan storage engine production.
 | LSM | RocksDB, Cassandra, ScyllaDB | write-heavy, log, time-series | compaction dan read amplification |
 | Skip list | Redis sorted set, LSM memtable | ordered in-memory data | pointer overhead dan probabilistic balance |
 | Trie / ART | autocomplete, routing, HyPer, Umbra | prefix lookup, string key | penggunaan memori tinggi |
+| Redis ZSET | Redis leaderboard dan rate limiter | lookup member sekaligus ranking | data dan update dikelola pada dua struktur |
 
 ## Catatan B-Tree dan Counting
 
